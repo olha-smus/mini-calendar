@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+  :root {
+    --card: #fffdf9;
+    --border: #e7dfd5;
+    --text: #45413b;
+    --muted: #a79f96;
+    --sage: #8f9a78;
+    --weekend: #b78368;
+    --weekend-soft: #f5ede8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 10px;
+    background: transparent;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+  }
+
+  .calendar-card {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 12px 28px rgba(70, 60, 48, 0.06);
+  }
+
+  .top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .month {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .weekdays,
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+  }
+
+  .weekdays {
+    margin-bottom: 10px;
+  }
+
+  .weekdays div {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .weekdays .weekend-label {
+    color: var(--weekend);
+  }
+
+  .day {
+    height: 30px;
+    border-radius: 12px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+
+  .empty {
+    opacity: 0;
+  }
+
+  .weekend {
+    color: var(--weekend);
+    background: var(--weekend-soft);
+  }
+
+  .today {
+    background: var(--sage);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(143, 154, 120, 0.28);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="calendar-card">
+  <div class="top">
+    <div class="month" id="monthTitle"></div>
+  </div>
+
+  <div class="weekdays">
+    <div>Mon</div>
+    <div>Tue</div>
+    <div>Wed</div>
+    <div>Thu</div>
+    <div>Fri</div>
+    <div class="weekend-label">Sat</div>
+    <div class="weekend-label">Sun</div>
+  </div>
+
+  <div class="days" id="calendarDays"></div>
+</div>
+
+<script>
+  const today = new Date();
+
+  const monthNames = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  const year = today.getFullYear();
+  const month = today.getMonth();
+
+  document.getElementById("monthTitle").textContent =
+    `${monthNames[month]} ${year}`;
+
+  const calendarDays = document.getElementById("calendarDays");
+
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+
+  let startDay = firstDay.getDay();
+  startDay = startDay === 0 ? 7 : startDay;
+
+  for (let i = 1; i < startDay; i++) {
+    const empty = document.createElement("div");
+    empty.className = "day empty";
+    calendarDays.appendChild(empty);
+  }
+
+  for (let day = 1; day <= lastDay.getDate(); day++) {
+    const dayEl = document.createElement("div");
+    dayEl.className = "day";
+    dayEl.textContent = day;
+
+    const currentDate = new Date(year, month, day);
+    const weekDay = currentDate.getDay();
+
+    if (weekDay === 0 || weekDay === 6) {
+      dayEl.classList.add("weekend");
+    }
+
+    if (day === today.getDate()) {
+      dayEl.classList.add("today");
+    }
+
+    calendarDays.appendChild(dayEl);
+  }
+</script>
+
+</body>
+</html>
